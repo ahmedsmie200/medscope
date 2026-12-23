@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MedScope
 
-## Getting Started
+Frontend for a heart-disease risk prediction service. A user signs up, enters medical data, gets a cardiovascular risk score, and can export the result as a PDF report.
 
-First, run the development server:
+**Live demo:** currently offline (the previous Vercel deployment was removed). Run it locally with the steps below.
+
+## Features
+
+- **Accounts.** Signup, login, forgot password and reset password. The token is kept client-side; a 401 from the API clears it and redirects to `/login` (`src/lib/api.ts`).
+- **Risk prediction.** Prediction flow with risk thresholds and the score clamped to 0-100.
+- **Records.** Dedicated pages for medical records and echo video under `src/app/services`.
+- **Report export.** PDF report generated in the browser with jsPDF.
+- **UI.** Tailwind CSS, Radix dropdown and navigation menu primitives, Framer Motion, lucide icons, responsive layout.
+
+## Stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · TanStack Query · axios · Zod · jsPDF · Framer Motion
+
+## Data
+
+The app talks to a hosted prediction API at `heartdisease-ivory.vercel.app/api/v1` through an axios client with a request interceptor that attaches the bearer token.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The API base URL is set in `src/lib/api.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Known issues
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/forgot-password` and `src/app/forgotPassword` are two separate routes for the same screen.
+- The Vercel deployment was removed, so there is no live demo.
